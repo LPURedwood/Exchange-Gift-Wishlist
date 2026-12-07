@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exchange Gift Wishlist | 9-Redwood</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-subtle: #f1f3f6;
+      --text: #14171f;
+      --muted: #5c6475;
+      --border: #e2e6ee;
+      --accent: #d81d1d;
+      --accent-hover: #af1e1e;
+      --accent-soft: #eff6ff;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --ok: #15803d;
+      --ok-soft: #f0fdf4;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --radius: 14px;
+      --shadow: 0 8px 28px rgba(15, 23, 42, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Montserrat, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+
+    header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-subtle);
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--muted);
+      padding: 6px 10px;
+      font-size: 0.85rem;
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-subtle);
+      color: var(--text);
+    }
+
+    .btn-danger-ghost:hover {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .search-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .search-form {
+      display: flex;
+      gap: 10px;
+    }
+
+    .search-input {
+      flex: 1;
+      padding: 12px 14px;
+      font-size: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    .chips-section {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chips-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-right: 2px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-size: 0.84rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .chip:hover {
+      background: var(--accent-soft);
+      border-color: #bfdbfe;
+      color: var(--accent);
+    }
+
+    .chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .result-card {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .result-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .result-title {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .result-meta {
+      margin: 3px 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .item-list {
+      margin: 0;
+      padding-left: 22px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .item-list li {
+      padding: 10px 14px;
+      background: var(--surface-subtle);
+      border-radius: 10px;
+      font-size: 0.98rem;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 20px 10px;
+      color: var(--muted);
+    }
+
+    .empty-state p {
+      margin: 0 0 14px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 580px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.94rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .field input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .seed-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid #bfdbfe;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+    }
+
+    .saved-list {
+      margin-top: 22px;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+
+    .saved-list h3 {
+      margin: 0 0 12px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .saved-entry {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .saved-entry-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .saved-entry-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .saved-entry-items {
+      font-size: 0.86rem;
+      color: var(--text);
+      margin-top: 6px;
+    }
+
+    .saved-entry-actions {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .search-form {
+        flex-direction: column;
+      }
+      .field-grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .seed-banner {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>The Redwood Exchange Gift Wishlist</h1>
+        <p class="subtitle">Search the surname you have drawn to preview their wishlist.</p>
+      </div>
+      <button id="openManagerBtn" class="btn" type="button">Manage Lists</button>
+    </header>
+
+
+<section class="search-card">
+      <form id="searchForm" class="search-form">
+        <input
+          id="searchInput"
+          class="search-input"
+          type="text"
+          placeholder="Surname goes here..."
+          autocomplete="off"
+          autofocus
+        />
+        <button class="btn btn-primary" type="submit">Search</button>
+      </form>
+    </section>
+
+    <section id="resultArea" class="result-card" aria-live="polite"></section>
+  </div>
+
+  <!-- Manage Surnames Modal -->
+  <div id="managerModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Manage Surnames</h2>
+        <button id="closeManagerBtn" class="btn btn-ghost" type="button" aria-label="Close modal">✕</button>
+      </div>
+
+      <div id="seedBanner" class="seed-banner" style="display: none;">
+        <span>Your Firestore <strong>surnames</strong> collection is empty. Load sample entries?</span>
+        <button id="seedSampleBtn" class="btn btn-primary" type="button">Seed Sample Surnames</button>
+      </div>
+
+      <form id="entryForm">
+        <div class="field">
+          <label for="surnameInput">Surname</label>
+          <input
+            id="surnameInput"
+            type="text"
+            placeholder="e.g., Santos"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="fullNameInput">Full Name (optional)</label>
+          <input
+            id="fullNameInput"
+            type="text"
+            placeholder="e.g., Maria Santos"
+          />
+        </div>
+
+        <div class="field">
+          <label>3-Item List</label>
+          <div class="field-grid-3">
+            <input id="item1Input" type="text" placeholder="Item 1" required />
+            <input id="item2Input" type="text" placeholder="Item 2" required />
+            <input id="item3Input" type="text" placeholder="Item 3" required />
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="cancelEditBtn" class="btn btn-ghost" type="button" style="display: none;">Cancel Edit</button>
+          <button id="saveEntryBtn" class="btn btn-primary" type="submit">Save Surname</button>
+        </div>
+      </form>
+
+      <div class="saved-list">
+        <h3>Stored Surnames (<span id="entryCount">0</span>)</h3>
+        <div id="savedEntriesList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Passcode Security Modal -->
+  <div id="authModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal" style="max-width: 420px;">
+      <div class="modal-header">
+        <h2 id="authModalTitle">Enter Passcode</h2>
+        <button id="closeAuthBtn" class="btn btn-ghost" type="button" aria-label="Close passcode modal">✕</button>
+      </div>
+
+      <p class="subtitle" style="margin: 0 0 16px;">
+        Enter the passcode or OTP to add, edit, or delete surnames.
+      </p>
+
+      <form id="authForm">
+        <div class="field">
+          <label for="passcodeInput">Passcode / OTP</label>
+          <input
+            id="passcodeInput"
+            type="password"
+            inputmode="numeric"
+            placeholder="Enter passcode..."
+            autocomplete="off"
+            required
+          />
+          <p id="authErrorMsg" class="result-meta" style="color: var(--danger); display: none; margin-top: 6px;">
+            Incorrect passcode. Please try again.
+          </p>
+        </div>
+
+        <div class="modal-actions">
+          <button id="cancelAuthBtn" class="btn btn-ghost" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Unlock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      deleteDoc,
+      writeBatch,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBtXQqkL9fm-DhqtdBFgOVluadnC40EzoE",
+      authDomain: "exchange-gift-wishlist.firebaseapp.com",
+      projectId: "exchange-gift-wishlist",
+      storageBucket: "exchange-gift-wishlist.firebasestorage.app",
+      messagingSenderId: "951836941419",
+      appId: "1:951836941419:web:d6c33e0877f7ca7881252e",
+      measurementId: "G-Y4Q402WE8J"
+    };
+
+    const MANAGER_PASSCODE = "1314707056"; // Change this to your preferred password or OTP
+    let isManagerUnlocked = false;  
+
+    const authModal = document.getElementById("authModal");
+    const closeAuthBtn = document.getElementById("closeAuthBtn");
+    const cancelAuthBtn = document.getElementById("cancelAuthBtn");
+    const authForm = document.getElementById("authForm");
+    const passcodeInput = document.getElementById("passcodeInput");
+    const authErrorMsg = document.getElementById("authErrorMsg");
+
+    const SAMPLE_SURNAME_DIRECTORY = [
+      {
+        surname: "Santos",
+        fullName: "Maria Santos",
+        items: ["Notebook", "Blue Pen", "Calculator"]
+      },
+      {
+        surname: "Reyes",
+        fullName: "Carlos Reyes",
+        items: ["Water Bottle", "Umbrella", "ID Card"]
+      },
+      {
+        surname: "Cruz",
+        fullName: "Elena Cruz",
+        items: ["Headphones", "Charger", "Flash Drive"]
+      },
+      {
+        surname: "Bautista",
+        fullName: "Marco Bautista",
+        items: ["Sketchbook", "Ruler", "Eraser"]
+      },
+      {
+        surname: "Garcia",
+        fullName: "Sofia Garcia",
+        items: ["Lunchbox", "Tumbler", "Sanitizer"]
+      }
+    ];
+
+    function normalizeRecord(raw) {
+      const surname = String(raw.surname || "").trim();
+      const fullName = String(raw.fullName || "").trim();
+      const rawItems = Array.isArray(raw.items) ? raw.items : [];
+      const items = [0, 1, 2].map((idx) => String(rawItems[idx] || "").trim());
+      return {
+        id: surname.toLowerCase(),
+        surname,
+        fullName,
+        items
+      };
+    }
+
+    let directory = [];
+    let activeQuery = "";
+    let editingDocId = null;
+    let db = null;
+    let surnamesCollection = null;
+
+
+    const searchForm = document.getElementById("searchForm");
+    const searchInput = document.getElementById("searchInput");
+    const chipsContainer = document.getElementById("chipsContainer");
+    const resultArea = document.getElementById("resultArea");
+
+    const managerModal = document.getElementById("managerModal");
+    const openManagerBtn = document.getElementById("openManagerBtn");
+    const closeManagerBtn = document.getElementById("closeManagerBtn");
+    const seedBanner = document.getElementById("seedBanner");
+    const seedSampleBtn = document.getElementById("seedSampleBtn");
+    const entryForm = document.getElementById("entryForm");
+    const surnameInput = document.getElementById("surnameInput");
+    const fullNameInput = document.getElementById("fullNameInput");
+    const item1Input = document.getElementById("item1Input");
+    const item2Input = document.getElementById("item2Input");
+    const item3Input = document.getElementById("item3Input");
+    const cancelEditBtn = document.getElementById("cancelEditBtn");
+    const saveEntryBtn = document.getElementById("saveEntryBtn");
+    const savedEntriesList = document.getElementById("savedEntriesList");
+    const entryCount = document.getElementById("entryCount");
+
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function findBySurname(query) {
+      const cleaned = query.trim().toLowerCase();
+      if (!cleaned) return null;
+      return (
+        directory.find((entry) => entry.surname.toLowerCase() === cleaned) ||
+        directory.find((entry) => entry.surname.toLowerCase().startsWith(cleaned)) ||
+        null
+      );
+    }
+
+
+      directory.forEach((entry) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip" + (activeQuery.toLowerCase() === entry.surname.toLowerCase() ? " active" : "");
+        btn.textContent = entry.surname;
+        btn.addEventListener("click", () => {
+          searchInput.value = entry.surname;
+          activeQuery = entry.surname;
+          renderAll();
+        });
+        chipsContainer.appendChild(btn);
+      });
+
+    function renderResult() {
+      const trimmed = activeQuery.trim();
+
+      if (!trimmed) {
+        resultArea.innerHTML = `
+          <div class="empty-state">
+            <p>Type a surname above and click <strong>Search</strong> to view a 3-item list.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const match = findBySurname(trimmed);
+      if (!match) {
+        resultArea.innerHTML = `
+          <div class="empty-state">
+            <p>No 3-item list found for surname "<strong>${escapeHtml(trimmed)}</strong>".</p>
+          </div>
+        `;
+        return;
+      }
+
+      renderMatchedEntry(match, false);
+    }
+
+    function renderMatchedEntry(entry, isDefaultPreview) {
+      const itemsHtml = entry.items
+        .map((item) => `<li>${escapeHtml(item || "—")}</li>`)
+        .join("");
+
+      const metaText = [
+        entry.fullName ? entry.fullName : null,
+        isDefaultPreview ? "Showing first available surname" : "3-item list"
+      ]
+        .filter(Boolean)
+        .join(" · ");
+
+      resultArea.innerHTML = `
+        <div class="result-header">
+          <div>
+            <h2 class="result-title">${escapeHtml(entry.surname)}</h2>
+            <p class="result-meta">${escapeHtml(metaText)}</p>
+          </div>
+          <button id="copyListBtn" class="btn" type="button">Copy List</button>
+        </div>
+        <ol class="item-list">${itemsHtml}</ol>
+      `;
+
+      document.getElementById("copyListBtn")?.addEventListener("click", async (e) => {
+        const lines = [
+          `${entry.surname}${entry.fullName ? ` (${entry.fullName})` : ""}`,
+          ...entry.items.map((item, i) => `${i + 1}. ${item}`)
+        ].join("\n");
+
+        try {
+          await navigator.clipboard.writeText(lines);
+          const btn = e.currentTarget;
+          const original = btn.textContent;
+          btn.textContent = "Copied!";
+          setTimeout(() => {
+            btn.textContent = original;
+          }, 1400);
+        } catch {
+          alert(lines);
+        }
+      });
+    }
+
+    function renderManagerList() {
+      entryCount.textContent = String(directory.length);
+      seedBanner.style.display = directory.length === 0 ? "flex" : "none";
+
+      if (directory.length === 0) {
+        savedEntriesList.innerHTML = `<p class="result-meta">No surnames stored yet.</p>`;
+        return;
+      }
+
+      savedEntriesList.innerHTML = "";
+      directory.forEach((entry) => {
+        const row = document.createElement("div");
+        row.className = "saved-entry";
+
+        const info = document.createElement("div");
+        info.innerHTML = `
+          <div class="saved-entry-title">${escapeHtml(entry.surname)}</div>
+          ${entry.fullName ? `<div class="saved-entry-sub">${escapeHtml(entry.fullName)}</div>` : ""}
+          <div class="saved-entry-items">1. ${escapeHtml(entry.items[0])} · 2. ${escapeHtml(entry.items[1])} · 3. ${escapeHtml(entry.items[2])}</div>
+        `;
+
+        const actions = document.createElement("div");
+        actions.className = "saved-entry-actions";
+
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = "btn btn-ghost";
+        editBtn.textContent = "Edit";
+        editBtn.addEventListener("click", () => startEdit(entry));
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn btn-ghost btn-danger-ghost";
+        delBtn.textContent = "Delete";
+        delBtn.addEventListener("click", () => handleDelete(entry.id));
+
+        actions.appendChild(editBtn);
+        actions.appendChild(delBtn);
+
+        row.appendChild(info);
+        row.appendChild(actions);
+        savedEntriesList.appendChild(row);
+      });
+    }
+
+    function renderAll() {
+
+      renderResult();
+      renderManagerList();
+    }
+
+    function resetForm() {
+      editingDocId = null;
+      entryForm.reset();
+      surnameInput.disabled = false;
+      cancelEditBtn.style.display = "none";
+      saveEntryBtn.textContent = "Save Surname";
+    }
+
+    function startEdit(entry) {
+      editingDocId = entry.id;
+      surnameInput.value = entry.surname;
+      surnameInput.disabled = true;
+      fullNameInput.value = entry.fullName || "";
+      item1Input.value = entry.items[0] || "";
+      item2Input.value = entry.items[1] || "";
+      item3Input.value = entry.items[2] || "";
+      cancelEditBtn.style.display = "inline-flex";
+      saveEntryBtn.textContent = "Update Surname";
+      item1Input.focus();
+    }
+
+    function openModal(prefill = {}) {
+      resetForm();
+      if (prefill.surname) {
+        surnameInput.value = prefill.surname;
+      }
+      managerModal.classList.add("open");
+      (prefill.surname ? fullNameInput : surnameInput).focus();
+    }
+
+    function closeModal() {
+      managerModal.classList.remove("open");
+      resetForm();
+    }
+
+    async function handleSave(e) {
+      e.preventDefault();
+      const surname = surnameInput.value.trim();
+      const fullName = fullNameInput.value.trim();
+      const items = [
+        item1Input.value.trim(),
+        item2Input.value.trim(),
+        item3Input.value.trim()
+      ];
+
+      if (!surname || items.some((x) => !x)) return;
+
+      const docId = editingDocId || surname.toLowerCase();
+      const payload = { surname, fullName, items };
+
+      saveEntryBtn.disabled = true;
+      try {
+        await setDoc(doc(db, "surnames", docId), payload);
+        activeQuery = surname;
+        searchInput.value = surname;
+        resetForm();
+      } catch (err) {
+        console.error(err);
+        alert("Could not save surname: " + err.message);
+      } finally {
+        saveEntryBtn.disabled = false;
+      }
+    }
+
+    async function handleDelete(docId) {
+      try {
+        await deleteDoc(doc(db, "surnames", docId));
+        if (editingDocId === docId) {
+          resetForm();
+        }
+      } catch (err) {
+        console.error(err);
+        alert("Could not delete surname: " + err.message);
+      }
+    }
+
+    async function handleSeedSamples() {
+      seedSampleBtn.disabled = true;
+      seedSampleBtn.textContent = "Seeding...";
+      try {
+        const batch = writeBatch(db);
+        SAMPLE_SURNAME_DIRECTORY.forEach((entry) => {
+          const docRef = doc(db, "surnames", entry.surname.toLowerCase());
+          batch.set(docRef, {
+            surname: entry.surname,
+            fullName: entry.fullName,
+            items: entry.items
+          });
+        });
+        await batch.commit();
+      } catch (err) {
+        console.error(err);
+        alert("Could not seed sample data: " + err.message);
+      } finally {
+        seedSampleBtn.disabled = false;
+        seedSampleBtn.textContent = "Seed Sample Surnames";
+      }
+    }
+
+    searchForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      activeQuery = searchInput.value;
+      renderResult();
+
+    });
+
+    searchInput.addEventListener("input", () => {
+      activeQuery = searchInput.value;
+      renderResult();
+
+    });
+
+    function openAuthModal() {
+  passcodeInput.value = "";
+  authErrorMsg.style.display = "none";
+  authModal.classList.add("open");
+  passcodeInput.focus();
+}
+
+function closeAuthModal() {
+  authModal.classList.remove("open");
+  passcodeInput.value = "";
+  authErrorMsg.style.display = "none";
+}
+
+function requestManagerAccess(prefill = {}) {
+  if (isManagerUnlocked) {
+    openModal(prefill);
+  } else {
+    openAuthModal();
+  }
+}
+
+    openManagerBtn.addEventListener("click", () => requestManagerAccess());
+closeAuthBtn.addEventListener("click", closeAuthModal);
+cancelAuthBtn.addEventListener("click", closeAuthModal);
+    closeManagerBtn.addEventListener("click", closeModal);
+    cancelEditBtn.addEventListener("click", resetForm);
+    entryForm.addEventListener("submit", handleSave);
+    seedSampleBtn.addEventListener("click", handleSeedSamples);
+
+    managerModal.addEventListener("click", (e) => {
+      if (e.target === managerModal) closeModal();
+    });
+
+    authModal.addEventListener("click", (e) => {
+  if (e.target === authModal) closeAuthModal();
+});
+
+authForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (passcodeInput.value.trim() === MANAGER_PASSCODE) {
+    isManagerUnlocked = true;
+    closeAuthModal();
+    openModal();
+  } else {
+    authErrorMsg.style.display = "block";
+    passcodeInput.select();
+  }
+});
+
+    document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    if (authModal.classList.contains("open")) {
+      closeAuthModal();
+    } else if (managerModal.classList.contains("open")) {
+      closeModal();
+    }
+  }
+});
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      db = getFirestore(app);
+      surnamesCollection = collection(db, "surnames");
+
+      onSnapshot(
+        surnamesCollection,
+        (snapshot) => {
+          directory = snapshot.docs
+            .map((docSnap) => normalizeRecord({ surname: docSnap.id, ...docSnap.data() }))
+            .filter((r) => r.surname)
+            .sort((a, b) => a.surname.localeCompare(b.surname));
+
+          renderAll();
+        },
+        (err) => {
+          console.error("Firestore error:", err);
+
+          renderAll();
+        }
+      );
+    } catch (err) {
+      console.error("Firebase init error:", err);
+      setStatus("error", `Init Error: ${err.message}`);
+    }
+  </script>
+</body>
+</html>
